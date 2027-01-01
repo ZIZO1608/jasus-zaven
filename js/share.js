@@ -54,7 +54,7 @@
     const sx = px - 40; let y = top + 30;
     say("الكلمة كانت", sx, y, { size: 29, color: "#6a4b4a", align: "right" });
     const ws = fit(c, d.word, 84, sx - L, TITLE); say(d.word, sx, y + 98, { size: ws, font: TITLE, align: "right" }); y += 142; line(L, sx, y, 5); y += 50;
-    d.roles.forEach(([role, who]) => { say(role, sx, y, { size: 27, color: "#6a4b4a", align: "right" }); const s = fit(c, who, 37, sx - L, BODY, 700); say(who, sx, y + 44, { size: s, weight: 700, align: "right" }); y += 84; });
+    const rh = Math.min(84, (top + ph + 30 - y) / d.roles.length), rk = rh / 84; d.roles.forEach(([role, who]) => { say(role, sx, y, { size: Math.max(21, 27 * rk), color: "#6a4b4a", align: "right" }); const s = fit(c, who, 37 * rk, sx - L, BODY, 700); say(who, sx, y + 44 * rk, { size: s, weight: 700, align: "right" }); y += rh; });
 
     const fy = Math.max(top + ph + 56, H - 190); line(L, R, fy, 5);
     c.font = `500 31px ${BODY}`; say(wrap(c, d.brief, R - L)[0], W / 2, fy + 54, { size: 31 });

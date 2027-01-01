@@ -2,19 +2,22 @@
 
 ![جاسوس](icons/og.png)
 
-لعبة سهرة ع موبايل واحد. الكل بيعرف الكلمة السرية، إلا واحد: **الجاسوس**.
+لعبة سهرة لحد ٣٠ شخص. كل واحد بيفوت من موبايلو برابط أو كود، أو موبايل واحد بيلف عالكل. الكل بيعرف الكلمة السرية، إلا واحد: **الجاسوس**.
 اسألوا بعض، شكّوا ببعض، وأشّروا عليه قبل ما يحزر الكلمة.
 
 **Live:** https://jasus.zavenjooharian.com
 
-A pass-the-phone party game in Syrian Arabic for 3 to 12 players. No accounts, no backend, no build step. It installs on the phone and works offline.
+A party game in Syrian Arabic for 3 to 30 players. No accounts, no build step, no dependencies.
+
+- **Everyone on their own phone:** the host opens the site on the main screen and shares the link or QR. Each person types a name, gets a secret file, and votes privately. The timer stays on the main screen.
+- **One phone passed around:** works offline, best up to 8 players.
 
 ## How a round goes
 
-1. Everyone long-presses their fingerprint to open their own yellow file. The spy only sees the topic.
+1. Everyone long-presses the fingerprint to open their own yellow file. The spy only sees the topic.
 2. Players question each other while the spy watches from behind his newspaper. A surprise telegram lands halfway.
-3. Count to three and point. The accused opens their file in front of everyone.
-4. A caught spy has 20 seconds to guess the word and steal the win.
+3. Vote from the phones, or count to three and point. The accused opens their file in front of everyone.
+4. A caught spy has 20 seconds (30 for a ring) to guess the word and steal the win.
 5. The round comes out as a newspaper front page, ready to send to the group.
 
 | Role | Opens at | Knows the word | Wins when |
@@ -24,6 +27,10 @@ A pass-the-phone party game in Syrian Arabic for 3 to 12 players. No accounts, n
 | العميل | 6 players | yes | the spy wins (2 or 1) |
 | المحقق | 6 players | yes | with أهل الحارة, and can check one person |
 | المجنون | 6 players | yes | people point at him (3) |
+| الملخبط | 9 players | has a different word and doesn't know it | with أهل الحارة |
+| الأصحاب | 12 players | yes, and two of them trust each other | with أهل الحارة |
+
+Big groups get more spies: 2 from 9 players, 3 from 15, 4 from 22. Spies know each other, and catching one is enough.
 
 ## Change the words
 
@@ -32,8 +39,8 @@ Everything written in the game is in [`js/words.js`](js/words.js): word packs, r
 ## Run it
 
 ```bash
-python3 -m http.server 8000   # then open http://localhost:8000
-node --test                   # rules, scoring and word packs
+node server.js   # then open http://localhost:3000 (Node 18+)
+node --test      # rules, scoring and word packs
 ```
 
 ## Deploy on Coolify
@@ -44,11 +51,16 @@ node --test                   # rules, scoring and word packs
 4. DNS: an `A` record named `jasus` that points to the server's IP.
 5. Deploy. With auto deploy on, every push to `main` goes live.
 
+Run **one copy only**: rooms live in the server's memory. If it restarts mid-game, the host's screen reopens the same room and the phones rejoin by themselves.
+
 ## What is where
 
 | Path | What it holds |
 |---|---|
-| `js/app.js` | screens and game flow |
+| `server.js` | serves the site and carries the live rooms |
+| `js/app.js` | screens and game flow, on the main screen |
+| `js/guest.js` | the phone that joined by link |
+| `js/room.js` | the live connection between them |
 | `js/rules.js` | roles, results and points, without any UI |
 | `js/art.js` | every drawing, as SVG in code |
 | `js/sound.js` | every sound, synthesised with WebAudio |

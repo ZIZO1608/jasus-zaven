@@ -87,6 +87,7 @@
   /* ---------- مؤثرات ---------- */
   const fx = {
     tap() { const t = now(); hiss(t, 0.025, { f: 3200, q: 1.2, vol: 0.16 }); tone(190, t, 0.03, { type: "square", vol: 0.05 }); },
+    join(i) { pluck([62, 63, 66, 67, 69, 70, 72, 74][i % 8], now(), 0.6); }, /* كل واحد بيدخل بيعزف نوطة */
     paper() { const t = now(); hiss(t, 0.2, { f: 1400, to: 4200, q: 0.6, vol: 0.2 }); hiss(t + 0.07, 0.12, { f: 3000, q: 0.9, vol: 0.12 }); },
     stamp() { const t = now(); tone(120, t, 0.2, { to: 42, vol: 0.95 }); hiss(t, 0.09, { type: "lowpass", f: 900, vol: 0.7 }); tone(60, t + 0.02, 0.28, { vol: 0.3 }); },
     drum(high) { const t = now(); tone(high ? 230 : 150, t, high ? 0.34 : 0.26, { to: high ? 90 : 62, vol: 0.85 }); hiss(t, 0.05, { f: high ? 2400 : 1200, vol: 0.3 }); },

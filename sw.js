@@ -3,7 +3,7 @@
 const CACHE = "jasus";
 const FILES = [
   "./", "css/style.css", "manifest.json",
-  "js/words.js", "js/rules.js", "js/art.js", "js/sound.js", "js/share.js", "js/app.js", "js/tours.js", "vendor/site-tour.js",
+  "js/words.js", "js/rules.js", "js/art.js", "js/sound.js", "js/share.js", "js/room.js", "js/app.js", "js/guest.js", "js/tours.js", "vendor/site-tour.js", "vendor/qrcode.js",
   "fonts/rakkas-ar.woff2", "fonts/rakkas-latin.woff2", "fonts/plex-ar-500.woff2", "fonts/plex-ar-700.woff2", "fonts/plex-latin-500.woff2", "fonts/plex-latin-700.woff2",
   "icons/icon-192.png"
 ];
@@ -15,7 +15,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => { e.waitUntil(self.clients.claim()); });
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (e.request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return; /* القعدة مباشرة، ما بتتخزّن */
   e.respondWith((async () => {
     const cache = await caches.open(CACHE), key = e.request.mode === "navigate" ? "./" : e.request;
     const net = fetch(e.request).then((r) => { if (r.ok && r.type === "basic") cache.put(key, r.clone()); return r; });

@@ -1,10 +1,15 @@
-/* قواعد اللعبة، بلا شاشة: توزيع الأدوار، النتيجة، النقاط. مجرّبة بـ tests/rules.test.js
+/* قواعد اللعبة، بلا شاشة: توزيع الأدوار، النتيجة، النقاط. مجرّبة بـ tests/
    Pure game rules, no DOM. */
 (function () {
   "use strict";
 
-  const MIN = 3, MAX = 12, ROLES_FROM = 6, GUESSES = 8;
-  const EXTRA = ["agent", "detective", "joker"];
+  const MIN = 3, MAX = 30, GUESSES = 8;
+  /* كل دور بينفتح لما تصير القعدة بهالعدد */
+  const FROM = { agent: 6, detective: 6, joker: 6, lost: 9, pal: 12 };
+  const EXTRA = Object.keys(FROM);
+
+  const maxSpies = (n) => Math.max(1, Math.floor(n / 4));
+  const autoSpies = (n) => (n < 9 ? 1 : n < 15 ? 2 : n < 22 ? 3 : 4);
 
   /* عشوائي حقيقي، مو Math.random */
   function random() {
@@ -17,38 +22,52 @@
     return a;
   }
 
-  /* يلي كان جاسوس الجولة الماضية إلو حظ أقل، بس مو صفر: لو صفر بيصير ينعرف */
-  function pickSpy(ids, last, rnd = random) {
-    const bag = ids.flatMap((id) => (id === last ? [id] : [id, id, id]));
-    return pick(bag, rnd);
+  /* يلي كان جاسوس الجولة الماضية حظو أقل، بس مو صفر: لو صفر بيصير ينعرف */
+  function pickSpies(ids, k, last = [], rnd = random) {
+    const ring = []; let pool = ids.slice();
+    while (ring.length < k) {
+      const s = pick(pool.flatMap((id) => (last.includes(id) ? [id] : [id, id, id])), rnd);
+      ring.push(s); pool = pool.filter((id) => id !== s);
+    }
+    return ring;
   }
 
-  const extras = (count, on) => (count >= ROLES_FROM ? EXTRA.filter((r) => on[r]) : []);
+  const extras = (n, on) => EXTRA.filter((r) => on[r] && n >= FROM[r]);
 
-  function deal(ids, on, last, rnd = random) {
-    const roles = {};
-    ids.forEach((id) => { roles[id] = "citizen"; });
-    const spy = pickSpy(ids, last, rnd);
-    roles[spy] = "spy";
-    const rest = shuffle(ids.filter((id) => id !== spy), rnd);
-    extras(ids.length, on).forEach((r, i) => { roles[rest[i]] = r; });
+  function deal(ids, { on, spies = 1, last = [] }, rnd = random) {
+    const roles = {}, ring = pickSpies(ids, Math.min(spies, maxSpies(ids.length)), last, rnd);
+    ids.forEach((id) => { roles[id] = ring.includes(id) ? "spy" : "citizen"; });
+    const rest = shuffle(ids.filter((id) => !ring.includes(id)), rnd);
+    extras(ids.length, on).forEach((r) => { roles[rest.pop()] = r; if (r === "pal") roles[rest.pop()] = r; });
     return roles;
   }
 
-  const who = (roles, role) => Object.keys(roles).find((id) => roles[id] === role) || null;
+  const all = (roles, role) => Object.keys(roles).filter((id) => roles[id] === role);
+  const who = (roles, role) => all(roles, role)[0] || null;
 
   /* كلمة ما طلعت قبل. إذا خلصوا كلهن منرجع من الأول */
   function pickWord(words, used, rnd = random) {
     const fresh = words.filter((w) => !used.includes(w));
     return pick(fresh.length ? fresh : words, rnd);
   }
-
-  function guesses(words, word, rnd = random) {
-    const others = shuffle(words.filter((w) => w !== word), rnd).slice(0, GUESSES - 1);
-    return shuffle([word, ...others], rnd);
+  function guesses(words, word, rnd = random, trap = null) {
+    const must = trap && trap !== word ? [word, trap] : [word];
+    const others = shuffle(words.filter((w) => !must.includes(w)), rnd).slice(0, GUESSES - must.length);
+    return shuffle([...must, ...others], rnd);
   }
 
-  /* accused: مين انأشّر عليه (null = تعادل). guessed: الجاسوس حزر الكلمة؟ */
+  /* جولة كاملة. mem بتتذكّر الكلمات يلي طلعت وآخر شبكة، وبتتعدّل هون */
+  function round({ ids, packs, wordsOf, on, spies, mem, rnd = random }) {
+    const pack = pick(packs, rnd), words = wordsOf(pack);
+    let used = (mem.used[pack] || []).filter((w) => words.includes(w));
+    if (used.length >= words.length) used = [];
+    const word = pickWord(words, used, rnd), roles = deal(ids, { on, spies, last: mem.last }, rnd);
+    const other = pick(words.filter((w) => w !== word), rnd), decoy = who(roles, "lost") ? other : null;
+    mem.used[pack] = [...used, word]; mem.last = all(roles, "spy");
+    return { pack, word, decoy, roles, options: guesses(words, word, rnd, decoy), starter: pick(ids, rnd) };
+  }
+
+  /* accused: مين انأشّر عليه (null = تعادل). guessed: الشبكة حزرت الكلمة؟ مسك جاسوس واحد بيكفي: بيعترف عالباقي */
   function outcome(roles, accused, guessed) {
     if (!accused) return "tie";
     if (roles[accused] === "joker") return "joker";
@@ -57,7 +76,7 @@
   }
 
   const TABLE = {
-    caught: { citizen: 1, detective: 1 },
+    caught: { citizen: 1, detective: 1, lost: 1, pal: 1 },
     stolen: { spy: 2, agent: 1 },
     escaped: { spy: 3, agent: 2 },
     tie: { spy: 3, agent: 2 },
@@ -69,6 +88,6 @@
     return out;
   }
 
-  const api = { MIN, MAX, ROLES_FROM, GUESSES, EXTRA, random, pick, shuffle, pickSpy, extras, deal, who, pickWord, guesses, outcome, points };
+  const api = { MIN, MAX, FROM, EXTRA, GUESSES, maxSpies, autoSpies, random, pick, shuffle, pickSpies, extras, deal, all, who, pickWord, guesses, round, outcome, points };
   if (typeof module === "object" && module.exports) module.exports = api; else window.JasusRules = api;
 })();

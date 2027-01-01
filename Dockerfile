@@ -1,13 +1,14 @@
-# Static site served by nginx. Coolify: build pack "Dockerfile", port 80.
-FROM nginx:stable-alpine
-
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html manifest.json sw.js /usr/share/nginx/html/
-COPY css   /usr/share/nginx/html/css
-COPY js    /usr/share/nginx/html/js
-COPY vendor /usr/share/nginx/html/vendor
-COPY fonts /usr/share/nginx/html/fonts
-COPY icons /usr/share/nginx/html/icons
-
+# One small Node server: the game + the live rooms. Coolify: build pack "Dockerfile", port 80.
+# Rooms live in memory, so run exactly one copy.
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production DROP_TO=node
+COPY server.js index.html manifest.json sw.js ./
+COPY css ./css
+COPY js ./js
+COPY vendor ./vendor
+COPY fonts ./fonts
+COPY icons ./icons
 EXPOSE 80
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s CMD wget -q -O /dev/null http://127.0.0.1:80/healthz || exit 1
+CMD ["node", "server.js"]

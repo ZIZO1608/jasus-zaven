@@ -229,6 +229,30 @@
       <g fill="${C.leaf}"><circle cx="62" cy="162" r="12"/><circle cx="76" cy="152" r="14"/><circle cx="88" cy="163" r="11"/></g><g fill="${C.leaf2}"><circle cx="60" cy="168" r="7"/><circle cx="74" cy="166" r="8"/></g>`)
   };
 
+  FACES.lost = () => photo(`
+      <path d="M10 240C14 198 54 184 92 178H148C186 184 226 198 230 240Z" fill="${C.file}"/><path d="M10 240C14 198 54 184 92 178H106L72 240Z" fill="${C.file2}"/>
+      <path d="M100 152H140V180L120 200L100 180Z" fill="${C.skin2}"/><path d="M94 176L120 206L146 176L153 190L120 224L87 190Z" fill="${C.light}"/>
+      <g transform="rotate(-7 120 120)"><path d="M74 82C74 54 94 40 120 40C146 40 166 54 166 82V128C166 160 146 178 120 178C94 178 74 160 74 128Z" fill="${C.skin}"/>
+      <path d="M74 82C74 60 86 47 102 42C92 62 92 84 93 104C94 136 104 164 118 178C94 178 74 160 74 128Z" fill="${C.skin2}"/>
+      <path d="M70 92C60 50 86 22 118 24C124 12 140 10 146 18C168 22 180 48 170 92C164 76 158 68 150 62C132 74 104 72 90 62C80 68 74 78 70 92Z" fill="${C.coat2}"/>
+      <circle cx="98" cy="112" r="20" fill="${C.light}" stroke="${C.ink}" stroke-width="6"/><circle cx="144" cy="112" r="20" fill="${C.light}" stroke="${C.ink}" stroke-width="6"/>
+      <circle cx="91" cy="105" r="6.500" fill="${C.ink}"/><circle cx="150" cy="119" r="6.500" fill="${C.ink}"/>
+      <path d="M82 84C90 76 106 76 113 83M131 88C140 83 152 83 160 90" stroke="${C.ink}" stroke-width="5.500" fill="none" stroke-linecap="round"/>
+      <path d="M120 122C116 132 113 138 119 141" stroke="${C.skin2}" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M100 157C106 150 112 163 120 156C128 149 133 161 142 153" stroke="${C.ink}" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+      <path d="M186 54C186 34 214 36 212 56C211 68 198 68 199 82" stroke="${C.light}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="199" cy="98" r="5.500" fill="${C.light}"/>`);
+  FACES.pal = () => photo(`
+      <path d="M100 240C104 212 128 200 148 196H176C206 200 240 212 246 240Z" fill="${C.red}"/>
+      <path d="M112 128C112 88 134 66 162 66C190 66 212 88 212 128C212 160 206 184 214 206C190 216 134 216 110 206C118 184 112 160 112 128Z" fill="${C.file}"/>
+      <path d="M112 128C112 88 134 66 162 66C144 80 134 100 134 130C134 170 140 198 150 213C134 213 120 210 110 206C118 184 112 160 112 128Z" fill="${C.file2}"/>
+      <path d="M132 122C132 98 146 88 164 88C182 88 195 98 195 122V138C195 160 181 174 164 174C146 174 132 160 132 138Z" fill="${C.skin3}"/>
+      <path d="M143 129C147 122 156 122 160 129M170 129C174 122 183 122 187 129" stroke="${C.ink}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M152 148C158 160 172 160 179 148Z" fill="${C.red2}"/>
+      <path d="M-6 240C-2 206 30 194 60 190H104C134 194 150 208 152 240Z" fill="${C.night}"/><path d="M-6 240C-2 206 30 194 60 190H70L40 240Z" fill="${C.deep}"/>
+      <path d="M42 92H118V140C118 170 102 190 80 190C58 190 42 170 42 140Z" fill="${C.skin}"/><path d="M42 92H58C56 122 62 166 78 190C58 190 42 170 42 140Z" fill="${C.skin2}"/>
+      <path d="M42 128C50 142 64 140 80 144C96 140 110 142 118 128V146C118 176 102 194 80 194C58 194 42 176 42 146Z" fill="${C.ink}"/><path d="M66 158C73 168 87 168 94 158Z" fill="${C.light}"/>
+      <path d="M36 104C32 64 54 46 82 46C110 46 128 66 124 104C116 88 104 80 80 80C56 80 44 90 36 104Z" fill="${C.ink}"/>
+      <circle cx="66" cy="116" r="5.500" fill="${C.ink}"/><circle cx="97" cy="116" r="5.500" fill="${C.ink}"/><path d="M57 102C62 97 71 97 76 102M88 102C93 97 102 97 107 102" stroke="${C.ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+
   /* ---------- رسمة كل ملف 120×76 ---------- */
   const ICONS = {
     us: `<circle cx="28" cy="34" r="15" fill="${C.skin}"/><path d="M12 32a16 16 0 0 1 32 -2c-8 2 -14 -2 -17 -7c-3 6 -8 9 -15 9Z" fill="${C.ink}"/><path d="M6 76c1 -16 10 -24 22 -24s21 8 22 24Z" fill="${C.red}"/>
@@ -251,6 +275,18 @@
       <path d="M14 22H34V40H12V26C12 24 13 22 14 22ZM39 22H59V40H39ZM64 22H82C90 22 96 30 101 40H64Z" fill="${C.night}"/><path d="M14 22H22L14 40H12V26C12 24 13 22 14 22ZM39 22H48L40 40H39ZM64 22H74L66 40H64Z" fill="${C.photo2}"/>
       <rect x="28" y="5" width="44" height="11" rx="3" fill="${C.ink}"/><path d="M35 10.500h30" stroke="${C.lamp}" stroke-width="3.500" stroke-linecap="round"/><circle cx="109" cy="52" r="4" fill="${C.lamp}"/>
       <g><circle cx="32" cy="66" r="11" fill="${C.ink}"/><circle cx="88" cy="66" r="11" fill="${C.ink}"/><circle cx="32" cy="66" r="4.500" fill="${C.steel}"/><circle cx="88" cy="66" r="4.500" fill="${C.steel}"/></g>`,
+    home: `<path d="M32 28C12 26 10 56 29 58" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/><path d="M82 42C96 40 96 26 104 20L112 27C106 38 102 54 86 58Z" fill="${C.red2}"/>
+      <path d="M34 30C34 20 44 14 58 14C72 14 82 20 82 30L88 58C88 70 80 76 58 76C36 76 28 70 28 58Z" fill="${C.red}"/><path d="M34 30C34 20 44 14 58 14C46 24 42 42 43 58C44 68 48 74 54 76C35 75 28 69 28 58Z" fill="${C.red2}"/>
+      <path d="M41 16C46 7 70 7 75 16Z" fill="${C.ink}"/><circle cx="58" cy="6" r="4.500" fill="${C.ink}"/><g fill="${C.light}"><circle cx="60" cy="36" r="3.500"/><circle cx="72" cy="46" r="3.500"/><circle cx="58" cy="56" r="3.500"/><circle cx="74" cy="62" r="3.500"/></g>`,
+    animals: `<path d="M26 76C18 50 24 32 34 24L31 0L52 13C57 11.500 63 11.500 68 13L89 0L86 24C96 32 102 50 94 76Z" fill="${C.ink}"/><path d="M36 8L47 15L38 21ZM84 8L73 15L82 21Z" fill="${C.red}"/>
+      <path d="M35 41C41 30 53 32 56 43C49 50 40 49 35 41ZM85 41C79 30 67 32 64 43C71 50 80 49 85 41Z" fill="${C.light}"/><path d="M47 34v12M73 34v12" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/><path d="M55 54h10l-5 6Z" fill="${C.red}"/>
+      <path d="M12 50L36 55M10 64L36 61M108 50L84 55M110 64L84 61" stroke="${C.ink2}" stroke-width="2.500" stroke-linecap="round"/>`,
+    travel: `<path d="M44 26V14a5 5 0 0 1 5 -5h22a5 5 0 0 1 5 5V26" fill="none" stroke="${C.ink}" stroke-width="6"/><rect x="16" y="24" width="88" height="52" rx="7" fill="${C.red}"/><path d="M23 24H32V76H23a7 7 0 0 1 -7 -7V31a7 7 0 0 1 7 -7Z" fill="${C.red2}"/>
+      <path d="M32 24h7v52h-7ZM81 24h7v52h-7Z" fill="${C.ink}"/><circle cx="60" cy="50" r="15" fill="${C.light}"/><path d="M49 52L72 41L66 60L60 55L56 61L55 54Z" fill="${C.night}"/>`,
+    sport: `<circle cx="46" cy="40" r="35" fill="${C.light}"/><path d="M46 27L58 36L53 50H39L34 36Z" fill="${C.ink}"/><path d="M46 27V12M58 36L74 30M53 50L62 64M39 50L30 64M34 36L18 30" stroke="${C.ink}" stroke-width="3"/>
+      <path d="M36 7Q46 3 56 7L46 15ZM80 34Q81 46 76 56L70 42ZM66 68Q58 74 50 75L58 62ZM26 68Q34 74 42 75L34 62ZM12 34Q11 46 16 56L22 42Z" fill="${C.ink}"/><g transform="rotate(14 96 58)"><rect x="80" y="42" width="34" height="34" rx="6" fill="${C.red}"/><g fill="${C.light}"><circle cx="89" cy="51" r="3.500"/><circle cx="97" cy="59" r="3.500"/><circle cx="105" cy="67" r="3.500"/></g></g>`,
+    phones: `<rect x="36" y="-2" width="48" height="82" rx="8" fill="${C.ink}"/><rect x="41" y="7" width="38" height="62" fill="${C.light}"/><g fill="${C.ink}"><path d="M45 14h12v12H45ZM63 14h12v12H63ZM45 32h12v12H45Z"/><path d="M62 31h5v5h-5ZM70 36h5v5h-5ZM62 42h8v4h-8ZM46 50h6v5h-6ZM56 49h5v8h-5ZM66 52h9v4h-9ZM48 60h10v4H48ZM64 60h5v5h-5Z"/></g><g fill="${C.light}"><path d="M49 18h4v4h-4ZM67 18h4v4h-4ZM49 36h4v4h-4Z"/></g>`,
+    one: `<g transform="rotate(-10 60 40)"><rect x="40" y="4" width="40" height="70" rx="7" fill="${C.ink}"/><rect x="45" y="12" width="30" height="52" fill="${C.file}"/></g><path d="M22 56C6 40 12 16 32 10M98 24C114 40 108 64 88 70" fill="none" stroke="${C.red}" stroke-width="6" stroke-linecap="round"/><path d="M27 0L42 9L28 21ZM93 80L78 71L92 59Z" fill="${C.red}"/>`,
     custom: `<path d="M26 4H78L92 18V76H26Z" fill="${C.light}"/><path d="M78 4L92 18H78Z" fill="${C.paper2}"/><path d="M36 28H80M36 40H74M36 52H60" stroke="${C.ink}" stroke-width="4" stroke-linecap="round" opacity=".85"/>
       <g transform="rotate(40 84 50)"><rect x="77" y="10" width="14" height="44" fill="${C.red}"/><rect x="77" y="10" width="5" height="44" fill="${C.red2}"/><rect x="77" y="4" width="14" height="9" rx="3" fill="${C.ink}"/><path d="M77 54H91L84 70Z" fill="${C.skin3}"/><path d="M81 63H87L84 70Z" fill="${C.ink}"/></g>`
   };
