@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>جاسوس</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="لعبة سهرة ع موبايل واحد. الكل بيعرف الكلمة السرية، إلا واحد. اسألوا، شكّوا ببعض، وأشّروا عالجاسوس.">
+<meta name="theme-color" content="#0f3a44">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جاسوس">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jasus.zavenjooharian.com/">
+<meta property="og:title" content="جاسوس: واحد منكن ما بيعرف السر">
+<meta property="og:description" content="لعبة سهرة ع موبايل واحد. الكل بيعرف الكلمة السرية، إلا واحد.">
+<meta property="og:image" content="https://jasus.zavenjooharian.com/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SY">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/rakkas-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage"></main>
+<noscript><p style="padding:24px;text-align:center">اللعبة بدها جافاسكربت. شغّلوها من إعدادات المتصفح.</p></noscript>
+<script src="js/words.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/share.js"></script>
+<script src="js/app.js"></script>
+<script src="vendor/site-tour.js"></script>
+<script src="js/tours.js"></script>
+<script>
+  /* بتشتغل بلا إنترنت بعد أول فتحة */
+  if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});
+</script>
+</body>
+</html>
